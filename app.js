@@ -486,13 +486,15 @@ $("focus").onclick = () => {
   listing();
 };
 document
-  .querySelectorAll("select")
+  .querySelectorAll("#view-directory select")
   .forEach((e) => (e.onchange = e.id === "sort" ? listing : render));
 $("q").oninput = render;
 $("reset").onclick = () => {
   tag = "전체";
   $("q").value = "";
-  document.querySelectorAll("select").forEach((e) => (e.selectedIndex = 0));
+  document
+    .querySelectorAll("#view-directory select")
+    .forEach((e) => (e.selectedIndex = 0));
   render();
 };
 function download(rows, fn) {
@@ -617,5 +619,75 @@ $("save").onclick = () => {
     "LiDAR-" + val("unit") + "-" + view.length,
   );
 };
+let activeView =
+  new URL(location.href).searchParams.get("tab") === "trends"
+    ? "trends"
+    : "directory";
+
+function setView(viewName, { syncUrl = true } = {}) {
+  activeView = viewName === "trends" ? "trends" : "directory";
+  const isTrends = activeView === "trends";
+  const dirEl = $("view-directory");
+  const trendsEl = $("view-trends");
+  if (dirEl) dirEl.hidden = isTrends;
+  if (trendsEl) trendsEl.hidden = !isTrends;
+  for (const btn of document.querySelectorAll("#views button[data-view]")) {
+    const selected = btn.dataset.view === activeView;
+    btn.setAttribute("aria-selected", String(selected));
+    btn.tabIndex = selected ? 0 : -1;
+  }
+  if (syncUrl) {
+    try {
+      const u = new URL(location.href);
+      if (isTrends) u.searchParams.set("tab", "trends");
+      else u.searchParams.delete("tab");
+      history.replaceState(null, "", u);
+    } catch {}
+  }
+  if (isTrends && typeof renderTrends === "function") renderTrends();
+}
+
+window.jumpToDirectory = ({
+  tag: nextTag = "전체",
+  year = "",
+  q = "",
+  license = "",
+} = {}) => {
+  tag = nextTag || "전체";
+  $("q").value = q || "";
+  document
+    .querySelectorAll("#view-directory select")
+    .forEach((e) => (e.selectedIndex = 0));
+  if (year) $("year").value = String(year);
+  if (license) $("license").value = license;
+  setView("directory");
+  render();
+  const listEl = $("list");
+  if (listEl) listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+const viewsNav = $("views");
+if (viewsNav) {
+  viewsNav.onclick = (e) => {
+    const btn = e.target.closest("button[data-view]");
+    if (!btn) return;
+    setView(btn.dataset.view);
+  };
+  viewsNav.onkeydown = (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const tabs = Array.from(
+      viewsNav.querySelectorAll("button[data-view]"),
+    );
+    const idx = tabs.findIndex((b) => b.dataset.view === activeView);
+    if (idx < 0) return;
+    e.preventDefault();
+    const next =
+      tabs[(idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus();
+    setView(next.dataset.view);
+  };
+}
+
 render();
 updateLanguage();
+setView(activeView, { syncUrl: false });

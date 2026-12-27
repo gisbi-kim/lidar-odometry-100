@@ -223,6 +223,9 @@ const dictionary = {
   "저장소 모드에서 추가 논문은 전체 저자·근거를 펼치면 볼 수 있다. 논문 모드에서는 추가 논문도 검색 및 필터 대상이다. 통계 CSV는 막대 전체를, 목록 CSV는 표에 표시된 항목을 저장한다.":
     "In repository mode, expand “All authors and sources” to see additional papers. In paper mode, those papers are searchable and filterable. The summary CSV includes all bars. The table CSV includes the rows currently displayed.",
   "언어 선택": "Choose language",
+  "보기 전환": "Switch view",
+  "목록 · 통계": "Directory & Stats",
+  "동향 분석": "Trend Analysis",
   "상단으로 ↑": "Back to top ↑",
 };
 const languageKey = "lidar-odometry-100.language";
@@ -257,7 +260,8 @@ function localize(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
-    if (node.parentElement.closest("script,style,svg,#languages")) continue;
+    if (node.parentElement.closest("script,style,svg,#languages,#view-trends"))
+      continue;
     if (!originalText.has(node)) {
       if (!/[가-힣]/.test(node.data)) continue;
       originalText.set(node, node.data);
@@ -267,6 +271,7 @@ function localize(root) {
   for (const el of root.querySelectorAll(
     "[aria-label],[placeholder],[title]",
   )) {
+    if (el.closest("#view-trends")) continue;
     for (const attr of ["placeholder", "aria-label", "title"]) {
       if (!el.hasAttribute(attr)) continue;
       const key = "data-ko-" + attr;
@@ -284,6 +289,7 @@ function updateLanguage() {
   for (const btn of document.querySelectorAll("#languages button"))
     btn.setAttribute("aria-pressed", btn.dataset.lang === lang);
   localize(document.body);
+  if (typeof renderTrends === "function") renderTrends();
 }
 for (const opt of document.querySelectorAll("option:not([value])"))
   opt.value = opt.textContent;

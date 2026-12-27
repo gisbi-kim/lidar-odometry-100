@@ -5,8 +5,8 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
-</head><body><header id="top"><div class="header-inner"><div class="masthead-rail"><small class="kicker">ROBOTICS &nbsp; / &nbsp; OPEN RESEARCH</small><nav id="languages" aria-label="언어 선택"><button type="button" lang="ko" data-lang="ko" aria-pressed="true">한국어</button><button type="button" lang="en" data-lang="en" aria-pressed="false">English</button></nav></div><div class="masthead-main"><section class="masthead-copy"><h1>LiDAR Odometry <span>100</span></h1><p class="masthead-meta"><span>공개 저장소 100개 · 관련 논문 101편 · GitHub 스타 조회</span><span class="meta-time">2026-12-27 17:32:10 KST</span></p></section><svg viewBox="0 0 540 200" aria-hidden="true" id="scan"></svg></div></div></header>
-<main><div class="controls-shell"><div class="bar" id="tags"></div>
+</head><body><header id="top"><div class="header-inner"><div class="masthead-rail"><small class="kicker">ROBOTICS &nbsp; / &nbsp; OPEN RESEARCH</small><nav id="languages" aria-label="언어 선택"><button type="button" lang="ko" data-lang="ko" aria-pressed="true">한국어</button><button type="button" lang="en" data-lang="en" aria-pressed="false">English</button></nav></div><div class="masthead-main"><section class="masthead-copy"><h1>LiDAR Odometry <span>100</span></h1><p class="masthead-meta"><span>공개 저장소 100개 · 관련 논문 101편 · GitHub 스타 조회</span><span class="meta-time">2026-12-27 17:32:10 KST</span></p></section><svg viewBox="0 0 540 200" aria-hidden="true" id="scan"></svg></div><nav id="views" class="view-tabs" role="tablist" aria-label="보기 전환"><button type="button" role="tab" id="tab-directory" data-view="directory" aria-selected="true" aria-controls="view-directory">목록 · 통계</button><button type="button" role="tab" id="tab-trends" data-view="trends" aria-selected="false" aria-controls="view-trends">동향 분석</button></nav></div></header>
+<main><div id="view-directory" role="tabpanel" aria-labelledby="tab-directory"><div class="controls-shell"><div class="bar" id="tags"></div>
 <div class="bar filter-bar"><input id="q" type="search" placeholder="알고리즘, 저장소, 논문, 저자, 대학 검색" aria-label="검색">
 <select id="year" aria-label="발표 연도"><option value="">연도 전체</option></select>
 <select id="cor" aria-label="교신 확인"><option value="">교신 상태 전체</option><option value="unknown">미확인 + 기호만 확인</option><option>명시</option><option>기관 표기</option><option>기호만 확인</option><option>미확인</option></select>
@@ -35,8 +35,10 @@
 <div class="status" id="list"><h2 id="listhead">스타 순위</h2><strong id="count"></strong><span id="focus"></span><div class="spacer"></div>
 <select id="sort" aria-label="정렬"><option value="stars">스타 많은 순</option><option value="recent">최신 논문순</option><option value="old">초기 논문순</option><option value="name">이름순</option></select>
 <button class="export" id="save">목록 CSV</button></div>
-<div class="box"><table><colgroup><col style="width:48px"><col style="width:92px"><col style="width:18%"><col style="width:26%"><col style="width:16%"><col style="width:16%"><col></colgroup><thead><tr><th class="rank">순위</th><th style="text-align:right">★ 스타</th><th>프로젝트 · GitHub</th><th>연도 · 학회/저널 · 논문</th><th>1저자 · 소속</th><th>교신저자 · 소속</th><th>마지막 저자 · 소속</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="box"><table><colgroup><col style="width:48px"><col style="width:92px"><col style="width:18%"><col style="width:26%"><col style="width:16%"><col style="width:16%"><col></colgroup><thead><tr><th class="rank">순위</th><th style="text-align:right">★ 스타</th><th>프로젝트 · GitHub</th><th>연도 · 학회/저널 · 논문</th><th>1저자 · 소속</th><th>교신저자 · 소속</th><th>마지막 저자 · 소속</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<section id="view-trends" class="trends-view" role="tabpanel" aria-labelledby="tab-trends" hidden></section>
 <footer><a href="https://github.com/gisbi-kim/lidar-odometry-100" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">상단으로 ↑</a></footer></main><script src="data.js"></script>
 <script src="language.js"></script>
+<script src="trends.js"></script>
 <script src="app.js"></script>
 </body></html>
