@@ -1,24 +1,47 @@
 const $ = (id) => document.getElementById(id);
-let points = "";
-for (let j = 0; j < 15; j++)
-  for (let k = 0; k < 96; k++) {
-    let u = k * 0.052 + j * 0.013,
-      v = 1 - j * 0.046,
-      r = (189 + 44 * Math.sin(u * 3 + 0.1) + 8 * Math.cos(u * 11)) * v,
-      x = 292 + r * Math.cos(u),
-      y = 55 + j * 5 + r * 0.37 * Math.sin(u) + x * 0.004;
-    points +=
+let scanMarkup =
+  '<g fill="none" stroke="#DCD6CA" stroke-width="0.75">' +
+  '<ellipse cx="295" cy="108" rx="68" ry="26"/>' +
+  '<ellipse cx="295" cy="108" rx="136" ry="52"/>' +
+  '<ellipse cx="295" cy="108" rx="204" ry="78" stroke-dasharray="2.5 4"/>' +
+  '<line x1="72" y1="108" x2="518" y2="108" stroke="#E4DFD4"/>' +
+  '<line x1="295" y1="18" x2="295" y2="192" stroke="#E4DFD4"/>' +
+  "</g>";
+for (let j = 0; j < 14; j++)
+  for (let k = 0; k < 92; k++) {
+    let u = k * 0.0683 + j * 0.015,
+      v = 1 - j * 0.052,
+      r = (196 + 34 * Math.sin(u * 3 + 0.25) + 9 * Math.cos(u * 9 - j * 0.1)) * v,
+      x = 295 + r * Math.cos(u),
+      y = 92 + (j - 4) * 3.8 + r * 0.34 * Math.sin(u),
+      isAccent = j === 2,
+      color = isAccent
+        ? "#C93B1F"
+        : j < 5
+          ? "#1C1B18"
+          : j < 9
+            ? "#757067"
+            : "#B8B2A6",
+      opacity = isAccent
+        ? 0.78
+        : Math.max(0.24, 0.86 - j * 0.045);
+    scanMarkup +=
       '<circle cx="' +
       x.toFixed(1) +
       '" cy="' +
       y.toFixed(1) +
-      '" r="1.15" fill="' +
-      (j < 4 ? "#79f0d8" : "#3f98ae") +
+      '" r="' +
+      (isAccent ? "1.35" : j < 5 ? "1.15" : "1.05") +
+      '" fill="' +
+      color +
       '" opacity="' +
-      (1 - j / 21) +
+      opacity.toFixed(2) +
       '"/>';
   }
-$("scan").innerHTML = points;
+scanMarkup +=
+  '<circle cx="295" cy="108" r="3" fill="#C93B1F"/>' +
+  '<circle cx="295" cy="108" r="7" fill="none" stroke="#C93B1F" stroke-width="0.9" opacity="0.55"/>';
+$("scan").innerHTML = scanMarkup;
 function esc(s) {
   return String(s)
     .replaceAll("&", "&amp;")
